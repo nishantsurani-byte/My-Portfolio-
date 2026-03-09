@@ -1,0 +1,542 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>7AM Design | Architecture & Interior Studio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+/* LOADER */
+
+#loader{
+position:fixed;
+inset:0;
+background:#F5EFE6;
+display:flex;
+align-items:center;
+justify-content:center;
+z-index:2000;
+font-family:"Playfair Display";
+font-size:28px;
+letter-spacing:3px;
+color:#C76B4F;
+}
+
+/* CUSTOM CURSOR */
+
+.cursor{
+width:18px;
+height:18px;
+border:2px solid #C76B4F;
+border-radius:50%;
+position:fixed;
+pointer-events:none;
+transform:translate(-50%,-50%);
+z-index:3000;
+}
+
+/* GLOBAL */
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+html{scroll-behavior:smooth;}
+
+body{
+font-family:Inter;
+background:#F5EFE6;
+color:#4A3A32;
+line-height:1.7;
+}
+
+h1,h2{font-family:"Playfair Display";}
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:0;
+width:100%;
+background:rgba(245,239,230,0.95);
+backdrop-filter:blur(8px);
+border-bottom:1px solid #E6D7C7;
+z-index:1000;
+}
+
+.nav-inner{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:18px 0;
+}
+
+.logo{
+display:flex;
+flex-direction:column;
+}
+
+.logo-mark{
+font-size:26px;
+letter-spacing:3px;
+color:#C76B4F;
+}
+
+.logo-text{
+font-size:11px;
+letter-spacing:3px;
+}
+
+nav ul{
+display:flex;
+list-style:none;
+gap:35px;
+}
+
+nav a{
+text-decoration:none;
+color:#4A3A32;
+position:relative;
+}
+
+nav a::after{
+content:"";
+height:2px;
+width:0;
+background:#C76B4F;
+position:absolute;
+left:0;
+bottom:-5px;
+transition:0.3s;
+}
+
+nav a:hover::after{width:100%;}
+
+/* HERO */
+
+.hero{
+height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+background:
+linear-gradient(rgba(245,239,230,0.45),rgba(245,239,230,0.9)),
+url("https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=2070") center/cover fixed;
+}
+
+.hero-card{
+background:#F5EFE6;
+padding:70px 90px;
+border-radius:6px;
+border:2px solid #E6D7C7;
+box-shadow:0 20px 60px rgba(0,0,0,0.1);
+text-align:center;
+}
+
+.hero h1{
+font-size:72px;
+color:#C76B4F;
+margin-bottom:15px;
+}
+
+.hero p{font-size:20px;}
+
+/* SECTION */
+
+section{padding:120px 0;}
+
+.reveal{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.reveal.active{
+opacity:1;
+transform:translateY(0);
+}
+
+/* ABOUT */
+
+.about{background:#EDE3D6;}
+
+.about h2{font-size:42px;margin-bottom:20px;}
+
+.about p{max-width:700px;}
+
+/* PROJECT GRID */
+
+.projects h2{
+text-align:center;
+font-size:42px;
+margin-bottom:70px;
+}
+
+.project-grid{
+columns:3 300px;
+column-gap:20px;
+}
+
+.project{
+position:relative;
+margin-bottom:20px;
+overflow:hidden;
+cursor:pointer;
+}
+
+.project img{
+width:100%;
+transition:0.6s;
+}
+
+.project:hover img{transform:scale(1.1);}
+
+.project-overlay{
+position:absolute;
+bottom:0;
+left:0;
+right:0;
+background:rgba(245,239,230,0.95);
+padding:15px;
+transform:translateY(100%);
+transition:0.4s;
+}
+
+.project:hover .project-overlay{transform:translateY(0);}
+
+/* LIGHTBOX */
+
+.lightbox{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,0.9);
+display:none;
+align-items:center;
+justify-content:center;
+z-index:1500;
+}
+
+.lightbox img{
+max-width:90%;
+max-height:80%;
+}
+
+/* BEFORE AFTER */
+
+.compare{
+max-width:700px;
+margin:auto;
+position:relative;
+}
+
+.compare img{
+width:100%;
+display:block;
+}
+
+.after{
+position:absolute;
+top:0;
+left:0;
+width:50%;
+overflow:hidden;
+}
+
+.slider{
+position:absolute;
+top:0;
+left:50%;
+height:100%;
+width:3px;
+background:#C76B4F;
+cursor:ew-resize;
+}
+
+/* TESTIMONIALS */
+
+.testimonials{background:#EDE3D6;}
+
+.testimonials h2{
+text-align:center;
+font-size:42px;
+margin-bottom:60px;
+}
+
+.testimonial-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:40px;
+}
+
+.testimonial{
+background:#F5EFE6;
+padding:40px;
+border:1px solid #E6D7C7;
+}
+
+.client{color:#C76B4F;margin-top:10px;}
+
+/* CONTACT */
+
+.contact h2{text-align:center;margin-bottom:40px;}
+
+form{
+max-width:500px;
+margin:auto;
+display:flex;
+flex-direction:column;
+gap:15px;
+}
+
+input,textarea{
+padding:14px;
+border:1px solid #E6D7C7;
+}
+
+button{
+background:#C76B4F;
+color:white;
+border:none;
+padding:14px;
+cursor:pointer;
+}
+
+footer{
+background:#E6D7C7;
+text-align:center;
+padding:30px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.project-grid{columns:2 200px;}
+
+.testimonial-grid{grid-template-columns:1fr;}
+
+.hero h1{font-size:46px;}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div id="loader">7AM Design</div>
+<div class="cursor"></div>
+
+<nav>
+<div class="container nav-inner">
+
+<div class="logo">
+<div class="logo-mark">7AM</div>
+<div class="logo-text">DESIGN STUDIO</div>
+</div>
+
+<ul>
+<li><a href="#about">About</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+
+</div>
+</nav>
+
+<section class="hero">
+<div class="hero-card">
+<h1>7AM Design</h1>
+<p>Architecture & Interior Design Studio</p>
+</div>
+</section>
+
+<section class="about reveal" id="about">
+<div class="container">
+<h2>About</h2>
+<p>
+7AM Design creates thoughtful architectural and interior environments
+that blend minimal forms, natural materials and warm tones.
+</p>
+</div>
+</section>
+
+<section class="projects reveal" id="projects">
+
+<div class="container">
+
+<h2>Selected Projects</h2>
+
+<div class="project-grid">
+
+<div class="project" onclick="openLightbox(this)">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+<div class="project-overlay">Modern Residence</div>
+</div>
+
+<div class="project" onclick="openLightbox(this)">
+<img src="https://images.unsplash.com/photo-1618220179428-22790b461013">
+<div class="project-overlay">Minimal Living</div>
+</div>
+
+<div class="project" onclick="openLightbox(this)">
+<img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c">
+<div class="project-overlay">Interior Architecture</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="compare reveal">
+
+<div class="container">
+
+<h2 style="text-align:center;margin-bottom:40px;">Project Transformation</h2>
+
+<div class="compare">
+
+<img src="https://images.unsplash.com/photo-1505691938895-1758d7feb511">
+
+<div class="after">
+<img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c">
+</div>
+
+<div class="slider"></div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="testimonials reveal">
+
+<div class="container">
+
+<h2>Client Testimonials</h2>
+
+<div class="testimonial-grid">
+
+<div class="testimonial">
+<p>"7AM Design transformed our home beautifully."</p>
+<div class="client">— Priya Shah</div>
+</div>
+
+<div class="testimonial">
+<p>"Exceptional attention to materials and lighting."</p>
+<div class="client">— Rahul Mehta</div>
+</div>
+
+<div class="testimonial">
+<p>"Creative, professional and inspiring."</p>
+<div class="client">— Anjali Patel</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="contact reveal" id="contact">
+
+<div class="container">
+
+<h2>Contact</h2>
+
+<form>
+<input placeholder="Name">
+<input placeholder="Email">
+<textarea placeholder="Message"></textarea>
+<button>Send Message</button>
+</form>
+
+</div>
+
+</section>
+
+<footer>
+© 2026 7AM Design — Architecture & Interior Studio
+</footer>
+
+<div class="lightbox" onclick="this.style.display='none'">
+<img>
+</div>
+
+<script>
+
+/* LOADER */
+
+window.onload=()=>{document.getElementById("loader").style.display="none";}
+
+/* CURSOR */
+
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",e=>{
+cursor.style.left=e.clientX+"px";
+cursor.style.top=e.clientY+"px";
+});
+
+/* SCROLL REVEAL */
+
+function reveal(){
+
+document.querySelectorAll(".reveal").forEach(el=>{
+
+const top=el.getBoundingClientRect().top;
+
+if(top<window.innerHeight-100){
+el.classList.add("active");
+}
+
+});
+
+}
+
+window.addEventListener("scroll",reveal);
+
+/* LIGHTBOX */
+
+function openLightbox(el){
+const img=el.querySelector("img").src;
+const box=document.querySelector(".lightbox");
+box.style.display="flex";
+box.querySelector("img").src=img;
+}
+
+/* BEFORE AFTER */
+
+const slider=document.querySelector(".slider");
+const after=document.querySelector(".after");
+
+slider.addEventListener("mousedown",()=>{
+
+window.onmousemove=e=>{
+let rect=slider.parentElement.getBoundingClientRect();
+let pos=e.clientX-rect.left;
+after.style.width=pos+"px";
+slider.style.left=pos+"px";
+};
+
+});
+
+window.onmouseup=()=>window.onmousemove=null;
+
+</script>
+
+</body>
+</html>
+```
